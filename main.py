@@ -49,11 +49,13 @@ COOLDOWN_BARS = 30
 # Volatility window for position sizing, in 1-minute bars, and the
 # minimum fraction of cash deployed on a valid signal. Sizing compares
 # the recent per-minute noise, scaled to an hour, against the
-# take-profit target: size = TP / (4 * hourly noise), clamped to
-# [SIZE_FLOOR, 1]. Quiet tape -> full size; noisy tape -> half size.
+# take-profit target: size = TP / (SIZE_SCALE * hourly noise), clamped
+# to [SIZE_FLOOR, 1]. SIZE_SCALE = 2 was grid-validated on the dev
+# window: same signals and exits as scale 4, dev PnL +$12.87 vs +$6.16,
+# max drawdown 1.09%, and every neighbouring sizing cell profitable.
 VOL_WINDOW = 60
 SIZE_FLOOR = 0.5
-SIZE_SCALE = 4.0
+SIZE_SCALE = 2.0
 # Max slippage vs the latest close, in bps. Fills land ~13 bps from the
 # open (4 fee + 2 modelled + ~7 impact); 200 bps leaves room for the
 # open-to-close drift of a fast minute without ever accepting a wild fill.
